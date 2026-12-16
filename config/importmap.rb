@@ -17,6 +17,3 @@ pin "preview",              to: "preview.js"
 pin "auth_signup_password", to: "auth_signup_password.js", preload: true
 pin "dropdown",             to: "dropdown.js"
 pin "update_password",      to: "update_password.js"
-
-# Stimulus controllers（application.js が `import "controllers"` で使う）
-pin_all_from "app/javascript/controllers", under: "controllers"
