@@ -12,7 +12,8 @@ services:
     region: singapore
 
     # ビルド/起動
-    buildCommand: bundle install && bundle exec rake assets:precompile
+    # yt-dlp は単体バイナリ(Python不要)を bin/ に置く。最新に追従するため毎ビルド取得する
+    buildCommand: bundle install && bundle exec rake assets:precompile && curl -fsSL https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux -o bin/yt-dlp && chmod +x bin/yt-dlp
     # Free プランは preDeployCommand が使えないため、起動時に migrate してから puma を起動する
     # （毎回実行されても安全）
     startCommand: bundle exec rails db:migrate admin:sync && bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-production}

@@ -7,10 +7,16 @@ class YoutubeTranscript
 
   LANGS = 'ja,ja-orig,en'.freeze
 
+  # 本番(Render)ではビルド時に bin/yt-dlp を配置する。なければPATH上のyt-dlpを使う
+  def self.binary
+    local = Rails.root.join('bin', 'yt-dlp').to_s
+    File.executable?(local) ? local : 'yt-dlp'
+  end
+
   def self.call(video_id)
     Dir.mktmpdir do |dir|
       _out, err, status = Open3.capture3(
-        'yt-dlp', '--skip-download', '--no-playlist',
+        binary, '--skip-download', '--no-playlist',
         '--write-subs', '--write-auto-subs',
         '--sub-langs', LANGS, '--sub-format', 'vtt',
         '--output', File.join(dir, '%(id)s.%(ext)s'),
