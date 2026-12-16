@@ -26,6 +26,12 @@
             <%= f.text_field :comment, placeholder: "コメントする...", class: "form-control", aria: { label: "コメント入力" } %>
             <button class="btn btn-outline-secondary" type="submit">送信</button>
         <% end %>
+    <% else %>
+        <p class="my-4 text-muted small">
+            コメントするには
+            <%= link_to "ログイン", login_path %> または
+            <%= link_to "アカウント登録", new_user_path %> が必要です。
+        </p>
     <% end %>
 
     <%# コメント表示 %>
@@ -49,7 +55,7 @@
             </div>
         
             <%# コメント削除 %>
-            <% if logged_in? && current_user.id == comment.user_id %>          
+            <% if logged_in? && (current_user.id == comment.user_id || admin?) %>          
                 <%= link_to comment_path(comment), data: { turbo_method: :delete }, class: "ms-auto text-dark small", title: "コメントを削除" do %>
                     <i class="fa-solid fa-trash"></i>                        
                 <% end %>

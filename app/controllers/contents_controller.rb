@@ -1,6 +1,7 @@
 # /app/controllers/contents_controller.rb
 class ContentsController < ApplicationController
-  before_action :logged_in_user, only:[:new, :edit, :update, :destroy]
+  before_action :require_admin, only: [:new, :create, :preview_summary]
+  before_action :logged_in_user, only:[:edit, :update, :destroy]
   before_action :content_user, only:[:edit, :update, :destroy]
   before_action :set_categories, only: [:index]
   require 'google/apis/youtube_v3'

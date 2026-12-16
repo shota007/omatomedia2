@@ -15,7 +15,7 @@ services:
     buildCommand: bundle install && bundle exec rake assets:precompile
     # Free プランは preDeployCommand が使えないため、起動時に migrate してから puma を起動する
     # （毎回実行されても安全）
-    startCommand: bundle exec rails db:migrate && bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-production}
+    startCommand: bundle exec rails db:migrate admin:sync && bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-production}
 
     # 健康チェック
     healthCheckPath: "/"
@@ -44,6 +44,10 @@ services:
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: GOOGLE_CLIENT_API_KEY
+        sync: false
+
+      # 管理者（記事化できるユーザー）のメールアドレス。カンマ区切り。値はダッシュボードで設定する
+      - key: ADMIN_EMAILS
         sync: false
 
       # 既存機能で使うもの（値はダッシュボードで設定する）

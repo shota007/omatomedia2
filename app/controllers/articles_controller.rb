@@ -1,6 +1,6 @@
 # YouTube検索 → 字幕取得 → 記事生成 → 保存
 class ArticlesController < ApplicationController
-  before_action :logged_in_user
+  before_action :require_admin # 記事化は管理者のみ
 
   def new
     redirect_to search_articles_path

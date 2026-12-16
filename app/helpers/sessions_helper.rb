@@ -17,6 +17,11 @@ module SessionsHelper
         !current_user.nil?
     end
 
+    # 記事化など管理操作ができるユーザー（users.admin = true）
+    def admin?
+        current_user&.admin? == true
+    end
+
     def log_out
         session.delete(:user_id)
         @current_user = nil

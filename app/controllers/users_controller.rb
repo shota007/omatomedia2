@@ -39,7 +39,7 @@ class UsersController < ApplicationController
   def show
     @user = User.find(params[:id])
     @my_contents   = @user.contents.order(created_at: :desc)
-    @my_favorites = current_user.favorites.includes(:content).map(&:content).compact
+    @my_favorites = current_user ? current_user.favorites.includes(:content).map(&:content).compact : []
   end
 
   def edit

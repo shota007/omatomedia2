@@ -93,6 +93,12 @@ class ApplicationController < ActionController::Base
       end
     end
 
+    # 管理者のみ許可。未ログインはログインへ、一般ユーザーはトップへ戻す
+    def require_admin
+      return redirect_to(login_path, alert: "ログインしてください") unless logged_in?
+      redirect_to root_path, alert: "この操作は管理者のみ可能です" unless admin?
+    end
+
     def load_categories
       @categories =
       if ActiveRecord::Base.connection.data_source_exists?('categories')
