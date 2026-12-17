@@ -6,13 +6,12 @@ import { getAuth, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPas
 
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyB-2TPcumLKAe0lVXxP2Khy1pOfRGGfx6Q",
-  authDomain: "omatomedia-bdb85.firebaseapp.com",
-  projectId: "omatomedia-bdb85",
-  storageBucket: "omatomedia-bdb85.firebasestorage.app",
-  messagingSenderId: "677355905915",
-  appId: "1:677355905915:web:3fe0e27e7e0909d1ce93de",
-  measurementId: "G-3SN6D4RT27"
+  apiKey: "AIzaSyAIJGLHX5BdwDs2ngQF02FRRZ4RsNdfpU4",
+  authDomain: "mbja-2e3df.firebaseapp.com",
+  projectId: "mbja-2e3df",
+  storageBucket: "mbja-2e3df.firebasestorage.app",
+  messagingSenderId: "595177124325",
+  appId: "1:595177124325:web:ad9eee1b98ab63e326ff0c"
 };
 const app      = initializeApp(firebaseConfig);
 const auth     = getAuth(app);
